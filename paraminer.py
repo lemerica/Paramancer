@@ -2862,7 +2862,7 @@ class _SBasic(BaseHTTPRequestHandler):
         if 'lang' in params:
             l = re.sub(r'[<>"\']', '', params['lang'][0])[:20]
             body += f'<html lang="{l}">'
-        if params.get('admin', [''])[0] == 'true':
+        if 'admin' in params:
             body += '<div>SECRET</div>'
         body += '</body></html>'
         b = body.encode()
